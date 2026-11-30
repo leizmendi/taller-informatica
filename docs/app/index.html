@@ -61,12 +61,12 @@ async function mostrar() {
 
   const mejores = calcularRecords(await misMejores());
 
-  const tarjetas = FICHAS.map((f, k) => {
+  const tarjetas = FICHAS.map(f => {
     const marcas = f.ejercicios.filter(e => e.clasifica && mejores[e.id] != null)
       .map(e => `${nombreEj1(e)}: <b>${formatoValor(e, mejores[e.id])}</b>`);
     return `<a class="ficha" href="${f.pagina}">
       <span class="icono">${f.icono}</span>
-      <span class="eyebrow">${t('ficha.n', { n: k + 1 })}</span>
+      <span class="eyebrow">${t('ficha.n', { n: f.numero })}</span>
       <h2>${nombreFicha(f)}</h2>
       <span class="marca">${marcas.length ? t1('inicio.misRecords') + ': ' + marcas.join(' · ') : t('inicio.sinRecords')}</span>
     </a>`;

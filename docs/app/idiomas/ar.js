@@ -10,6 +10,7 @@ export default {
   'titulo.meca': `الكتابة على لوحة المفاتيح · ورشة الإعلاميات`,
   'titulo.raton': `الفأرة · ورشة الإعلاميات`,
   'titulo.archivos': `الملفات والمجلدات · ورشة الإعلاميات`,
+  'titulo.programas': `البرامج · ورشة الإعلاميات`,
   'titulo.clasif': `الترتيب · ورشة الإعلاميات`,
   'titulo.admin': `الإدارة · ورشة الإعلاميات`,
 
@@ -63,6 +64,7 @@ export default {
   'ficha.meca': `الكتابة على لوحة المفاتيح`,
   'ficha.raton': `الفأرة`,
   'ficha.archivos': `الملفات والمجلدات`,
+  'ficha.programas': `تثبيت البرامج`,
   'ej.meca-test': `اختبار دقيقة واحدة`,
   'ej.raton-clic': `نقرة`,
   'ej.raton-doble': `نقرة مزدوجة`,
@@ -72,6 +74,8 @@ export default {
   'ej.arch-archivos': `ملفاتي`,
   'ej.arch-ordena': `رتّب الملفات`,
   'ej.arch-web': `صفحة ويب من الداخل`,
+  'ej.prog-scratch': `Scratch`,
+  'ej.prog-luanti': `Luanti`,
 
   // الكتابة على لوحة المفاتيح
   'meca.nivel': `المستوى {n}`,

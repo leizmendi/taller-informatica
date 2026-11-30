@@ -7,6 +7,7 @@ export default {
   'titulo.meca': `Typing · Computer workshop`,
   'titulo.raton': `Mouse · Computer workshop`,
   'titulo.archivos': `Files and folders · Computer workshop`,
+  'titulo.programas': `Programs · Computer workshop`,
   'titulo.clasif': `Leaderboard · Computer workshop`,
   'titulo.admin': `Admin · Computer workshop`,
 
@@ -60,6 +61,7 @@ export default {
   'ficha.meca': `Typing`,
   'ficha.raton': `Mouse`,
   'ficha.archivos': `Files and folders`,
+  'ficha.programas': `Installing programs`,
   'ej.meca-test': `1-minute test`,
   'ej.raton-clic': `Click`,
   'ej.raton-doble': `Double-click`,
@@ -69,6 +71,8 @@ export default {
   'ej.arch-archivos': `My files`,
   'ej.arch-ordena': `Sort the files`,
   'ej.arch-web': `Inside a web page`,
+  'ej.prog-scratch': `Scratch`,
+  'ej.prog-luanti': `Luanti`,
 
   // Typing
   'meca.nivel': `Level {n}`,

@@ -8,6 +8,7 @@ export default {
   'titulo.meca': `Mekanografia · Informatika tailerra`,
   'titulo.raton': `Sagua · Informatika tailerra`,
   'titulo.archivos': `Fitxategiak eta karpetak · Informatika tailerra`,
+  'titulo.programas': `Programak · Informatika tailerra`,
   'titulo.clasif': `Sailkapena · Informatika tailerra`,
   'titulo.admin': `Administrazioa · Informatika tailerra`,
 
@@ -57,10 +58,11 @@ export default {
   'record.tuRecord': `Zure errekorra: <b>{marca}</b>`,
 
   // Fitxak eta ariketak
-  'ficha.n': `{n}. fitxa`,
+  'ficha.n': `{n} fitxa`,
   'ficha.meca': `Mekanografia`,
   'ficha.raton': `Sagua`,
   'ficha.archivos': `Fitxategiak eta karpetak`,
+  'ficha.programas': `Programak instalatu`,
   'ej.meca-test': `Minutu bateko testa`,
   'ej.raton-clic': `Klik`,
   'ej.raton-doble': `Klik bikoitza`,
@@ -70,6 +72,8 @@ export default {
   'ej.arch-archivos': `Nire fitxategiak`,
   'ej.arch-ordena': `Ordenatu fitxategiak`,
   'ej.arch-web': `Web orri bat barrutik`,
+  'ej.prog-scratch': `Scratch`,
+  'ej.prog-luanti': `Luanti`,
 
   // Mekanografia
   'meca.nivel': `{n}. maila`,

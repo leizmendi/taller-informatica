@@ -28,9 +28,10 @@ export function letrasHasta(n) {
   return [...new Set(NIVELES.filter(l => l.n <= n).map(l => l.nuevas).join(''))];
 }
 
+// "numero" es el que sale en la tarjeta: sesión + letra (1A, 1B, 2A…)
 export const FICHAS = [
   {
-    id: 'meca', icono: '⌨️',
+    id: 'meca', numero: '1A', icono: '⌨️',
     pagina: 'mecanografia.html',
     ejercicios: [
       ...NIVELES.map(l => ({
@@ -41,7 +42,7 @@ export const FICHAS = [
     ],
   },
   {
-    id: 'raton', icono: '🖱️',
+    id: 'raton', numero: '1B', icono: '🖱️',
     pagina: 'raton.html',
     ejercicios: [
       { id: 'raton-clic', unidad: 's', menorMejor: true, clasifica: true },
@@ -51,7 +52,7 @@ export const FICHAS = [
     ],
   },
   {
-    id: 'archivos', icono: '📁',
+    id: 'archivos', numero: '2A', icono: '📁',
     pagina: 'archivos.html',
     ejercicios: [
       { id: 'arch-carpeta', unidad: 's', menorMejor: true, clasifica: true },
@@ -60,6 +61,15 @@ export const FICHAS = [
       { id: 'arch-ordena', unidad: 's', menorMejor: true, clasifica: true },
       // Sesión 3, sin reloj
       { id: 'arch-web', unidad: 'hecho', menorMejor: false, clasifica: false },
+    ],
+  },
+  {
+    id: 'programas', numero: '2B', icono: '💿',
+    pagina: 'programas.html',
+    // Sin reloj: se guarda que lo ha instalado (valor 1)
+    ejercicios: [
+      { id: 'prog-scratch', unidad: 'hecho', menorMejor: false, clasifica: false },
+      { id: 'prog-luanti', unidad: 'hecho', menorMejor: false, clasifica: false },
     ],
   },
 ];

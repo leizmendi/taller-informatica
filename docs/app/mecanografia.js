@@ -286,7 +286,17 @@ $('niveles').onclick = e => {
   if (sesion && !sesion.fin) clearInterval(sesion.timer);
   empezar(b.dataset.test != null ? { tipo: 'test' } : { tipo: 'nivel', n: Number(b.dataset.n) });
 };
-$('ver-teclado').onchange = e => $('bloque-teclado').classList.toggle('oculto', !e.target.checked);
+// Con el teclado a la vista, la caja del texto se acorta (CSS: body.con-teclado) para que quepa todo.
+// La elección se recuerda en este ordenador.
+function verTeclado(si) {
+  $('ver-teclado').checked = si;
+  $('bloque-teclado').classList.toggle('oculto', !si);
+  document.body.classList.toggle('con-teclado', si);
+  localStorage.setItem('taller-ver-teclado', si ? '1' : '0');
+  sesion?.spans?.[sesion.pos]?.scrollIntoView({ block: 'nearest' });
+}
+$('ver-teclado').onchange = e => verTeclado(e.target.checked);
+verTeclado(localStorage.getItem('taller-ver-teclado') !== '0');
 
 for (const i of misIntentos) {
   const m = /^meca-(\d+)$/.exec(i.ejercicio);

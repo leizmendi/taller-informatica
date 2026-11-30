@@ -100,4 +100,31 @@ export function crearTeclado(contenedor) {
 
 // Leyenda de colores por dedo (los textos, en idiomas/*.js)
 const DEDOS = [['#f6d6e0', 'menique'], ['#fde5c4', 'anular'], ['#d6f0d2', 'corazon'], ['#cfe3fb', 'indiceIzq'], ['#e2d7f7', 'indiceDer'], ['#e4e7ef', 'pulgar']];
-export const leyendaDedos = () => DEDOS.map(([color, k]) => `<span style="--b:${color}">${t(`dedo.${k}`)}</span>`).join('');
+const COLOR = Object.fromEntries(DEDOS.map(([c, k]) => [k, c]));
+
+// Dibujo de las dos manos sobre el teclado (palmas hacia abajo), cada dedo con su color
+// y en la punta la tecla donde descansa (fila de en medio). Se dibuja la mano izquierda
+// y la derecha es su reflejo; las letras se ponen aparte para que no salgan del revés.
+function manos() {
+  const dedos = [ // x, arriba, dedo de la mano izquierda
+    [22, 46, 'menique'], [56, 22, 'anular'], [90, 12, 'corazon'], [124, 26, 'indiceIzq'],
+  ];
+  const mano = indice => `
+    <rect x="-15" y="-62" width="30" height="70" rx="15" transform="translate(146 132) rotate(48)" fill="${COLOR.pulgar}"/>
+    ${dedos.map(([x, y, k]) => `<rect x="${x}" y="${y}" width="32" height="${124 - y}" rx="16" fill="${COLOR[k === 'indiceIzq' ? indice : k]}"/>`).join('')}
+    <path d="M20 104 h138 v22 a38 38 0 0 1 -38 38 h-62 a38 38 0 0 1 -38 -38 z" fill="var(--card)"/>`;
+  const letra = (x, y, c) => `<text x="${x}" y="${y}">${c}</text>`;
+  const izq = ['a', 's', 'd', 'f'], der = ['ñ', 'l', 'k', 'j'];
+  return `<svg class="manos" viewBox="0 0 420 170" aria-hidden="true">
+    <g stroke="currentColor" stroke-opacity="0.45" stroke-width="2">
+      <g>${mano('indiceIzq')}</g>
+      <g transform="translate(420 0) scale(-1 1)">${mano('indiceDer')}</g>
+    </g>
+    <g class="letras" text-anchor="middle">
+      ${dedos.map(([x, y], i) => letra(x + 16, y + 24, izq[i]) + letra(420 - x - 16, y + 24, der[i])).join('')}
+    </g>
+  </svg>`;
+}
+
+export const leyendaDedos = () => `${manos()}
+  <div class="chips">${DEDOS.map(([color, k]) => `<span style="--b:${color}">${t(`dedo.${k}`)}</span>`).join('')}</div>`;

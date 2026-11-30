@@ -96,6 +96,16 @@ table.tabla { border-collapse: collapse; width: 100%; font-variant-numeric: tabu
 .marcador { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 1.1rem; }
 .marcador b { font-family: var(--display); font-size: 1.6rem; }
 
+/* Casilla "Teclado visible" (arriba) y caja del texto más corta cuando se ve el teclado */
+.ver-teclado { display: flex; gap: 8px; align-items: center; font-weight: 400; font-size: 1rem; }
+/* Tres líneas. El margen de arriba y abajo es borde (no relleno) para que no asome la cuarta línea */
+body.con-teclado .texto {
+  max-height: calc(5.1em + 36px); overflow-y: auto;
+  border-width: 18px 22px; border-color: var(--card); padding: 0;
+  box-shadow: 0 0 0 2px var(--line);
+}
+body.con-teclado .texto.activo { border-color: var(--card); box-shadow: 0 0 0 2px var(--c); }
+
 #captura { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* Teclado en pantalla */
@@ -126,8 +136,11 @@ table.tabla { border-collapse: collapse; width: 100%; font-variant-numeric: tabu
 @media (prefers-color-scheme: dark) {
   .tecla { color: #1a2140; }
 }
-.dedos { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; color: var(--muted); }
-.dedos > span::before { content: ""; display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; background: var(--b); }
+.dedos { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: center; font-size: 0.9rem; color: var(--muted); }
+.dedos svg.manos { width: min(100%, 380px); height: auto; color: var(--ink); }
+.dedos svg.manos .letras { font-family: "Courier New", ui-monospace, monospace; font-size: 17px; font-weight: 700; fill: #1a2140; }
+.dedos .chips { display: grid; grid-template-columns: repeat(2, auto); gap: 6px 18px; }
+.dedos .chips > span::before { content: ""; display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; margin-inline-end: 5px; vertical-align: -1px; background: var(--b); }
 
 /* Celebración de récord */
 .confeti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 100; }

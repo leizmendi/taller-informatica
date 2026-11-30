@@ -18,6 +18,10 @@
 
   <div class="niveles" id="niveles" data-t-title="meca.niveles"></div>
 
+  <label class="ver-teclado">
+    <input type="checkbox" id="ver-teclado" checked> <span data-t="meca.verTeclado"></span>
+  </label>
+
   <section id="zona" class="oculto" style="display:grid; gap:14px">
     <div>
       <h2 id="titulo-ej"></h2>
@@ -30,10 +34,7 @@
 
   <section id="resultado" class="card oculto" style="display:grid; gap:12px"></section>
 
-  <section style="display:grid; gap:8px">
-    <label style="display:flex; gap:8px; align-items:center; font-weight:400">
-      <input type="checkbox" id="ver-teclado" checked> <span data-t="meca.verTeclado"></span>
-    </label>
+  <section>
     <div id="bloque-teclado" style="display:grid; gap:8px">
       <div id="teclado"></div>
       <div class="dedos" id="dedos"></div>

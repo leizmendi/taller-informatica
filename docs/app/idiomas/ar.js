@@ -15,6 +15,8 @@ export default {
   'titulo.admin': `الإدارة · ورشة الإعلاميات`,
 
   'cab.fichas': `البطاقات`,
+  'cab.programa': `البرنامج`,
+  'cab.volverPrograma': `العودة إلى البرنامج`,
   'cab.admin': `الإدارة`,
   'cab.salir': `خروج`,
   'cab.sonidoOn': `تشغيل الصوت`,

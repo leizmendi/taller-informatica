@@ -12,6 +12,8 @@ export default {
   'titulo.admin': `Administration · Atelier d’informatique`,
 
   'cab.fichas': `Fiches`,
+  'cab.programa': `Programme`,
+  'cab.volverPrograma': `Retour au programme`,
   'cab.admin': `Administration`,
   'cab.salir': `Sortir`,
   'cab.sonidoOn': `Activer le son`,

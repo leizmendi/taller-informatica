@@ -13,6 +13,8 @@ export default {
   'titulo.admin': `Administrazioa · Informatika tailerra`,
 
   'cab.fichas': `Fitxak`,
+  'cab.programa': `Programa`,
+  'cab.volverPrograma': `Itzuli programara`,
   'cab.admin': `Administrazioa`,
   'cab.salir': `Irten`,
   'cab.sonidoOn': `Soinua piztu`,

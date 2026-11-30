@@ -12,6 +12,8 @@ export default {
   'titulo.admin': `Admin · Computer workshop`,
 
   'cab.fichas': `Activities`,
+  'cab.programa': `Programme`,
+  'cab.volverPrograma': `Back to the programme`,
   'cab.admin': `Admin`,
   'cab.salir': `Log out`,
   'cab.sonidoOn': `Sound on`,

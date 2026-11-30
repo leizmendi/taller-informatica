@@ -13,6 +13,8 @@ export default {
   'titulo.admin': `Administración · Taller de informática`,
 
   'cab.fichas': `Fichas`,
+  'cab.programa': `Programa`,
+  'cab.volverPrograma': `Volver al programa`,
   'cab.admin': `Administración`,
   'cab.salir': `Salir`,
   'cab.sonidoOn': `Activar sonido`,

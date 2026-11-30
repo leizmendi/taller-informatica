@@ -6,6 +6,7 @@
 // Pular de Guinea, Fulfulde de Mali…). Las palabras de informática van en francés.
 export default {
   'app.nombre': `Golle ordinateer`,
+  'app.nombreApp': `Golle ordinateer – App`,
   'titulo.inicio': `Golle ordinateer`,
   'titulo.meca': `Winndugol e klawiye · Golle ordinateer`,
   'titulo.raton': `Suris (souris) · Golle ordinateer`,

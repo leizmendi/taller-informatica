@@ -3,6 +3,7 @@
 export default {
   // Général
   'app.nombre': `Atelier d’informatique`,
+  'app.nombreApp': `Atelier d’informatique – App`,
   'titulo.inicio': `Atelier d’informatique`,
   'titulo.meca': `Dactylographie · Atelier d’informatique`,
   'titulo.raton': `Souris · Atelier d’informatique`,

@@ -4,6 +4,7 @@
 export default {
   // General
   'app.nombre': `Taller de informática`,
+  'app.nombreApp': `Taller de informática – App`,
   'titulo.inicio': `Taller de informática`,
   'titulo.meca': `Mecanografía · Taller de informática`,
   'titulo.raton': `Ratón · Taller de informática`,

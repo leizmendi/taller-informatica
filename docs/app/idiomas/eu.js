@@ -4,6 +4,7 @@
 export default {
   // Orokorra
   'app.nombre': `Informatika tailerra`,
+  'app.nombreApp': `Informatika tailerra – App`,
   'titulo.inicio': `Informatika tailerra`,
   'titulo.meca': `Mekanografia · Informatika tailerra`,
   'titulo.raton': `Sagua · Informatika tailerra`,

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+<!-- Fondo de la app: elementos informáticos y figuras geométricas en un mosaico -->
+<g fill="none" stroke="#2e6bd1" stroke-opacity="0.13" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- tecla -->
+  <rect x="24" y="26" width="46" height="46" rx="9"/><rect x="24" y="26" width="46" height="38" rx="9"/>
+  <text x="47" y="53" font-family="Verdana, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2e6bd1" fill-opacity="0.13" stroke="none">A</text>
+  <!-- puntero -->
+  <path d="M132 24 v40 l10-9 l8 17 l7-3 l-8-17 h13 z"/>
+  <!-- carpeta -->
+  <path d="M222 34 h20 l7 8 h37 v34 h-64 z M222 50 h64"/>
+  <!-- código -->
+  <path d="M42 128 l-18 18 l18 18 M86 128 l18 18 l-18 18 M72 122 l-16 48"/>
+  <!-- ventana -->
+  <rect x="140" y="118" width="80" height="58" rx="8"/><path d="M140 134 h80"/>
+  <circle cx="151" cy="126" r="2.5"/><circle cx="160" cy="126" r="2.5"/><circle cx="169" cy="126" r="2.5"/>
+  <!-- ratón -->
+  <rect x="262" y="118" width="34" height="52" rx="17"/><path d="M279 118 v18 M262 138 h34"/>
+  <!-- figuras -->
+  <circle cx="44" cy="248" r="18"/>
+  <path d="M128 230 l22 38 h-44 z"/>
+  <path d="M220 228 l20 20 l-20 20 l-20-20 z"/>
+  <!-- wifi -->
+  <path d="M262 262 a28 28 0 0 1 40 0 M270 272 a16 16 0 0 1 24 0"/><circle cx="282" cy="284" r="2.5"/>
+  <!-- detalles -->
+  <path d="M100 86 v12 M94 92 h12 M196 80 v12 M190 86 h12 M92 200 v10 M87 205 h10 M240 196 v10 M235 201 h10"/>
+</g>
+<g fill="#2e6bd1" fill-opacity="0.13">
+  <!-- píxeles -->
+  <rect x="180" y="290" width="8" height="8"/><rect x="190" y="290" width="8" height="8"/><rect x="190" y="280" width="8" height="8"/>
+  <rect x="18" y="296" width="6" height="6"/><rect x="300" y="210" width="6" height="6"/><rect x="110" y="300" width="6" height="6"/>
+  <!-- 0 y 1 -->
+  <text x="300" y="92" font-family="Courier New, monospace" font-size="16" font-weight="700" text-anchor="middle">01</text>
+  <text x="18" y="200" font-family="Courier New, monospace" font-size="16" font-weight="700">10</text>
+</g>
+</svg>

@@ -3,6 +3,7 @@
 export default {
   // General
   'app.nombre': `Computer workshop`,
+  'app.nombreApp': `Computer workshop – App`,
   'titulo.inicio': `Computer workshop`,
   'titulo.meca': `Typing · Computer workshop`,
   'titulo.raton': `Mouse · Computer workshop`,

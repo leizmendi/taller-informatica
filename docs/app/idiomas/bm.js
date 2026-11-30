@@ -6,6 +6,7 @@
 export default {
   // Kunnafoni ba
   'app.nombre': `Ɔridinatɛri kalanso`,
+  'app.nombreApp': `Ɔridinatɛri kalanso – App`,
   'titulo.inicio': `Ɔridinatɛri kalanso`,
   'titulo.meca': `Sɛbɛnni klaviye la · Ɔridinatɛri kalanso`,
   'titulo.raton': `Suri (souris) · Ɔridinatɛri kalanso`,

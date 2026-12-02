@@ -254,24 +254,26 @@ El trimestre termina con una web personal hecha a partir de la plantilla del tal
 5. Repetir la encuesta inicial (versión corta) para comparar el antes y el después.
 6. Subir la web a la carpeta Web de su Drive y comprobar desde el móvil que acceden a todo: textos, CV y web.
 
-## Calendario orientativo
+## Calendario
 
-Si se empieza el martes 17 de noviembre, antes de Navidad caben 4 sesiones y el trimestre acaba a principios de marzo. El 8 de diciembre es festivo y el 22 de diciembre se da por vacaciones.
+Las sesiones son los martes de 18:30 a 20:00. El taller empezó el martes 24 de noviembre de 2026, una semana más tarde de lo previsto. No hay clase el 8 de diciembre (festivo) ni en Navidad (22 y 29 de diciembre y 5 de enero). La última sesión es el 9 de marzo de 2027.
 
-| Fecha | Sesión |
-| --- | --- |
-| 17 nov 2026 | 1 – El ordenador y yo |
-| 24 nov 2026 | 2 – Archivos y carpetas |
-| 1 dic 2026 | 3 – Internet con cabeza |
-| 15 dic 2026 | 4 – Correo electrónico y Google Drive |
-| 12 ene 2027 | 5 – Seguridad |
-| 19 ene 2027 | 6 – La IA para aprender |
-| 26 ene 2027 | 7 – Escribir en el ordenador |
-| 2 feb 2027 | 8 – Mi currículum (I) |
-| 9 feb 2027 | 9 – Mi currículum (II) |
-| 16 feb 2027 | 10 – Trámites por internet |
-| 23 feb 2027 | 11 – Mi primera web (I) |
-| 2 mar 2027 | 12 – Mi primera web (II) y cierre |
+| Fecha | Sesión | Estado |
+| --- | --- | --- |
+| 24 nov 2026 | 1 – El ordenador y yo | Hecha |
+| 1 dic 2026 | 2 – Archivos y carpetas | Hecha |
+| 8 dic 2026 | *Festivo: no hay clase* | |
+| 15 dic 2026 | 3 – Internet con cabeza | |
+| 22 dic – 5 ene | *Vacaciones de Navidad* | |
+| 12 ene 2027 | 4 – Correo electrónico y Google Drive | |
+| 19 ene 2027 | 5 – Seguridad | |
+| 26 ene 2027 | 6 – La IA para aprender | |
+| 2 feb 2027 | 7 – Escribir en el ordenador | |
+| 9 feb 2027 | 8 – Mi currículum (I) | |
+| 16 feb 2027 | 9 – Mi currículum (II) | |
+| 23 feb 2027 | 10 – Trámites por internet | |
+| 2 mar 2027 | 11 – Mi primera web (I) | |
+| 9 mar 2027 | 12 – Mi primera web (II) y cierre | |
 
 ## Ajustes según la encuesta
 

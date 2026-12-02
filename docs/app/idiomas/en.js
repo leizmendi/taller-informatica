@@ -275,6 +275,11 @@ export default {
   // Admin
   'admin.monitor': `Instructor`,
   'admin.monitorMin': `instructor`,
+  'admin.monitores': `Instructors`,
+  'admin.notaMonitores': `Instructors can see and manage every group and account. To make an existing student an instructor, press “Make instructor” in the student list.`,
+  'admin.crearMonitor': `Create instructor`,
+  'admin.monitorCreado': `Instructor {usuario} created`,
+  'admin.tu': `you`,
   'admin.cursos': `Groups`,
   'admin.renombrar': `Rename`,
   'admin.nuevoCurso': `New group`,

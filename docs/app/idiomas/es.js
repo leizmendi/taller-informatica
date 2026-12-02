@@ -309,6 +309,11 @@ export default {
   // Administración (solo en el idioma principal)
   'admin.monitor': `Monitor`,
   'admin.monitorMin': `monitor`,
+  'admin.monitores': `Monitores`,
+  'admin.notaMonitores': `Los monitores ven y gestionan todos los cursos y cuentas. Para hacer monitor a alguien que ya tiene cuenta de alumno, pulsa «Hacer monitor» en la lista de alumnos.`,
+  'admin.crearMonitor': `Crear monitor`,
+  'admin.monitorCreado': `Monitor {usuario} creado`,
+  'admin.tu': `tú`,
   'admin.cursos': `Cursos`,
   'admin.renombrar': `Renombrar`,
   'admin.nuevoCurso': `Nuevo curso`,

@@ -276,6 +276,11 @@ export default {
   // Administrazioa
   'admin.monitor': `Begiralea`,
   'admin.monitorMin': `begiralea`,
+  'admin.monitores': `Begiraleak`,
+  'admin.notaMonitores': `Begiraleek talde eta kontu guztiak ikusi eta kudeatzen dituzte. Ikasle-kontua duen norbait begirale egiteko, sakatu «Begirale egin» ikasleen zerrendan.`,
+  'admin.crearMonitor': `Sortu begiralea`,
+  'admin.monitorCreado': `{usuario} begiralea sortuta`,
+  'admin.tu': `zu`,
   'admin.cursos': `Taldeak`,
   'admin.renombrar': `Izena aldatu`,
   'admin.nuevoCurso': `Talde berria`,

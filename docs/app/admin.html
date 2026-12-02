@@ -30,6 +30,19 @@
   </section>
 
   <section class="card" style="display:grid; gap:12px">
+    <h2 data-t1="admin.monitores"></h2>
+    <p class="muted" data-t1="admin.notaMonitores"></p>
+    <div class="tabla-wrap" id="monitores"></div>
+    <form class="fila" id="f-monitor">
+      <label><span data-t1="entrar.usuario"></span> <input id="m-usuario" pattern="[a-zA-Z0-9._\-]{3,30}" required autocapitalize="none"></label>
+      <label><span data-t1="clasif.apodo"></span> <input id="m-apodo"></label>
+      <label><span data-t1="entrar.password"></span> <input id="m-pass" required minlength="6"></label>
+      <button type="button" class="ghost peq" id="btn-generar-m" data-t-title="admin.otraPass">🎲</button>
+      <button data-t1="admin.crearMonitor"></button>
+    </form>
+  </section>
+
+  <section class="card" style="display:grid; gap:12px">
     <h2 data-t1="admin.alumnos"></h2>
     <form class="fila" id="f-alumno">
       <label><span data-t1="entrar.usuario"></span> <input id="a-usuario" data-t-placeholder="admin.ejUsuario" pattern="[a-zA-Z0-9._\-]{3,30}" required autocapitalize="none"></label>

@@ -308,6 +308,11 @@ export default {
   // Administration
   'admin.monitor': `Moniteur`,
   'admin.monitorMin': `moniteur`,
+  'admin.monitores': `Moniteurs`,
+  'admin.notaMonitores': `Les moniteurs voient et gèrent tous les cours et tous les comptes. Pour rendre moniteur quelqu’un qui a déjà un compte d’élève, clique sur « Rendre moniteur » dans la liste des élèves.`,
+  'admin.crearMonitor': `Créer le moniteur`,
+  'admin.monitorCreado': `Moniteur {usuario} créé`,
+  'admin.tu': `toi`,
   'admin.cursos': `Cours`,
   'admin.renombrar': `Renommer`,
   'admin.nuevoCurso': `Nouveau cours`,

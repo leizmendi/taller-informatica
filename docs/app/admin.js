@@ -17,6 +17,8 @@ function generar() {
 }
 $('btn-generar').onclick = () => { $('a-pass').value = generar(); };
 $('a-pass').value = generar();
+$('btn-generar-m').onclick = () => { $('m-pass').value = generar(); };
+$('m-pass').value = generar();
 
 function mensaje(txt, error = false) {
   $('msg').textContent = txt;
@@ -54,13 +56,49 @@ $('btn-renombrar').onclick = async () => {
 
 $('curso').onchange = cargarAlumnos;
 
+// ---------- Monitores ----------
+// Todos los monitores, sea cual sea su curso.
+async function cargarMonitores() {
+  const { data, error } = await sb.from('perfiles').select('id, usuario, apodo, rol').eq('rol', 'admin').order('apodo');
+  if (error) return mensaje(error.message, true);
+  $('monitores').innerHTML = `<table class="tabla">
+    <thead><tr><th>Usuario</th><th>${t1('clasif.apodo')}</th><th></th></tr></thead>
+    <tbody>${data.map(m => `<tr data-id="${m.id}">
+      <td><code>${esc(m.usuario)}</code>${m.id === yo.id ? ` <span class="muted">(${t1('admin.tu')})</span>` : ''}</td>
+      <td>${esc(m.apodo)}</td>
+      <td style="white-space:nowrap">
+        <button class="ghost peq" data-acc="apodo">${t1('clasif.apodo')}</button>
+        <button class="ghost peq" data-acc="pass">${t1('entrar.password')}</button>
+        ${m.id !== yo.id ? `<button class="ghost peq" data-acc="rol">${t1('admin.quitarMonitor')}</button>
+        <button class="peligro peq" data-acc="borrar">${t1('admin.borrar')}</button>` : ''}
+      </td></tr>`).join('')}</tbody></table>`;
+}
+
+const recargar = () => Promise.all([cargarMonitores(), cargarAlumnos()]);
+
+$('f-monitor').onsubmit = async e => {
+  e.preventDefault();
+  const usuario = $('m-usuario').value.trim().toLowerCase();
+  const pass = $('m-pass').value;
+  const { data: id, error } = await sb.rpc('admin_crear_alumno', {
+    p_usuario: usuario, p_password: pass, p_apodo: $('m-apodo').value.trim(), p_curso: null,
+  });
+  if (error) return mensaje(error.message, true);
+  const r = await sb.rpc('admin_cambiar_rol', { p_alumno: id, p_rol: 'admin' });
+  if (r.error) { mensaje(r.error.message, true); return recargar(); }
+  añadirTarjeta(usuario, pass);
+  mensaje(tPlano('admin.monitorCreado', { usuario }));
+  $('m-usuario').value = ''; $('m-apodo').value = ''; $('m-pass').value = generar();
+  recargar();
+};
+
 // ---------- Alumnos ----------
 async function cargarAlumnos() {
   const id = $('curso').value;
   $('ver-clasif').href = id && id !== SIN_CURSO ? `clasificacion.html?curso=${id}` : 'clasificacion.html';
   // Con las columnas de idioma si ya existen en Supabase (ver supabase.sql)
   const pedir = campos => {
-    let q = sb.from('perfiles').select(campos).order('apodo');
+    let q = sb.from('perfiles').select(campos).eq('rol', 'alumno').order('apodo');
     return id === SIN_CURSO || !id ? q.is('curso_id', null) : q.eq('curso_id', id);
   };
   let { data: alumnos, error } = await pedir('id, usuario, apodo, rol, curso_id, idioma, idioma2');
@@ -90,7 +128,7 @@ async function cargarAlumnos() {
   $('alumnos').innerHTML = `<table class="tabla">
     <thead><tr><th>Usuario</th><th>${t1('clasif.apodo')}</th>${EN_ADMIN.map(e => `<th class="num">${nombreEj1(e)}</th>`).join('')}<th>${t1('clasif.curso')}</th>${conIdiomas ? `<th>${t1('admin.idiomas')}</th>` : ''}<th></th></tr></thead>
     <tbody>${alumnos.map(a => `<tr data-id="${a.id}">
-      <td><code>${esc(a.usuario)}</code>${a.rol === 'admin' ? ` <span class="muted">(${t1('admin.monitorMin')})</span>` : ''}</td>
+      <td><code>${esc(a.usuario)}</code></td>
       <td>${esc(a.apodo)}</td>
       ${EN_ADMIN.map(e => `<td class="num">${formatoValor(e, mejores[`${a.id}|${e.id}`])}</td>`).join('')}
       <td><select class="mover">${opcionesCurso}</select></td>
@@ -99,8 +137,8 @@ async function cargarAlumnos() {
       <td style="white-space:nowrap">
         <button class="ghost peq" data-acc="apodo">${t1('clasif.apodo')}</button>
         <button class="ghost peq" data-acc="pass">${t1('entrar.password')}</button>
-        ${a.id !== yo.id ? `<button class="ghost peq" data-acc="rol">${t1(a.rol === 'admin' ? 'admin.quitarMonitor' : 'admin.hacerMonitor')}</button>` : ''}
-        ${a.id !== yo.id ? `<button class="peligro peq" data-acc="borrar">${t1('admin.borrar')}</button>` : ''}
+        <button class="ghost peq" data-acc="rol">${t1('admin.hacerMonitor')}</button>
+        <button class="peligro peq" data-acc="borrar">${t1('admin.borrar')}</button>
       </td></tr>`).join('')}</tbody></table>`;
 
   for (const tr of $('alumnos').querySelectorAll('tr[data-id]')) {
@@ -125,7 +163,7 @@ $('alumnos').addEventListener('change', async e => {
   cargarAlumnos();
 });
 
-$('alumnos').addEventListener('click', async e => {
+async function acciones(e) {
   const b = e.target.closest('button[data-acc]'); if (!b) return;
   const tr = b.closest('tr'); const id = tr.dataset.id;
   const usuario = tr.querySelector('code').textContent;
@@ -135,7 +173,7 @@ $('alumnos').addEventListener('click', async e => {
     if (!apodo) return;
     const { error } = await sb.from('perfiles').update({ apodo: apodo.trim() }).eq('id', id);
     if (error) return mensaje(error.message, true);
-    cargarAlumnos();
+    recargar();
   }
   if (b.dataset.acc === 'pass') {
     const pass = prompt(tPlano('admin.pPass', { usuario }), generar());
@@ -156,16 +194,18 @@ $('alumnos').addEventListener('click', async e => {
     const { error } = await sb.rpc('admin_cambiar_rol', { p_alumno: id, p_rol: nuevo });
     if (error) return mensaje(error.message, true);
     mensaje(tPlano(nuevo === 'admin' ? 'admin.yaMonitor' : 'admin.yaAlumno', { usuario }));
-    cargarAlumnos();
+    recargar();
   }
   if (b.dataset.acc === 'borrar') {
     if (!confirm(tPlano('admin.pBorrar', { usuario }))) return;
     const { error } = await sb.rpc('admin_borrar_alumno', { p_alumno: id });
     if (error) return mensaje(error.message, true);
     mensaje(tPlano('admin.borrado', { usuario }));
-    cargarAlumnos();
+    recargar();
   }
-});
+}
+$('monitores').addEventListener('click', acciones);
+$('alumnos').addEventListener('click', acciones);
 
 $('f-alumno').onsubmit = async e => {
   e.preventDefault();
@@ -194,4 +234,4 @@ function añadirTarjeta(usuario, pass) {
   </div>`);
 }
 
-await cargarCursos();
+await Promise.all([cargarCursos(), cargarMonitores()]);

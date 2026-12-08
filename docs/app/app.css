@@ -279,3 +279,82 @@ pre.codigo { text-align: left; }
 .video-ayuda video { display: block; margin-top: 8px; width: 100%; max-width: 720px; border: 2px solid var(--line); border-radius: 12px; background: #000; }
 .video-falta { margin: 8px 0; padding: 6px 12px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .95rem; }
 @media print { .video-ayuda, .video-falta { display: none; } }
+
+/* Fichas 3A y 3B: juegos de elegir (Busca con cabeza, Detective de idiomas) */
+.juego { display: grid; gap: 14px; min-height: 380px; align-content: start; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; }
+.centro-juego { display: grid; place-items: center; min-height: 340px; }
+.juego .progreso { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.juego .progreso div { height: 100%; background: var(--c); transition: width .3s; }
+.juego .tipo { font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.juego .enunciado { font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.2; }
+.juego .grande-nombre { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 7vw, 3.4rem); text-align: center; color: var(--c); }
+.juego .barra-busqueda { border: 2px solid var(--key-edge); border-radius: 999px; padding: 6px 16px; font-weight: 700; direction: ltr; }
+.opts { display: grid; gap: 12px; }
+.opts.fila3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.fila2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .opts.fila3, .opts.fila2 { grid-template-columns: minmax(0, 1fr); } }
+.opt { font: inherit; text-align: start; color: var(--ink); background: var(--bg); border: 3px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; display: grid; gap: 4px; }
+.opt:hover:not(:disabled) { border-color: var(--c); }
+.opt.centrada { text-align: center; font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+.opt.escrita { font-size: 1.15rem; direction: ltr; text-align: left; }
+.opt.escrita::before { content: "🔍 "; }
+.opt.res { direction: ltr; text-align: left; }
+.opt.res .url { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.opt.res .ad { font-weight: 800; color: var(--ink); margin-right: 6px; }
+.opt.res .ti { font-weight: 700; font-size: 1.15rem; color: var(--c); }
+.opt.ok { border-color: var(--ok); background: var(--soft); opacity: 1; }
+.opt.no, form.no, .memoria button.no { animation: sacude .35s; }
+.opt.no { border-color: #d64545; }
+.opt:disabled:not(.ok) { opacity: .45; }
+@keyframes sacude { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .opt.no, form.no, .memoria button.no { animation: none; } }
+.explica { min-height: 2.6em; font-weight: 700; font-size: 1.1rem; }
+.explica.bien { color: var(--ok); }
+.explica.mal { color: #d64545; }
+.final { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 20px 0; }
+.juego blockquote.mensaje { margin: 0; padding: 16px 20px; background: var(--soft); border-inline-start: 6px solid var(--c); border-radius: 12px; font-size: 1.5rem; font-weight: 700; user-select: text; }
+
+/* Caza del tesoro */
+.consejos { margin: 0; padding-inline-start: 1.2em; color: var(--muted); }
+.cofre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; background: var(--soft); border-radius: 16px; font-size: 2rem; }
+.cofre .tesoro { font-size: 3rem; margin-inline-end: 12px; }
+.cofre .candado { opacity: .5; }
+.cofre .candado.abierto { opacity: 1; }
+.cofre.salta .candado.abierto:last-of-type, .cofre.salta .tesoro { animation: pop .6s ease-out; }
+.caza { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.caza-tarjeta { display: grid; gap: 8px; padding: 14px 16px; border: 3px solid var(--line); border-radius: 14px; background: var(--card); }
+.caza-tarjeta.resuelta { border-color: var(--ok); background: var(--soft); }
+.caza-tarjeta.no { border-color: #d64545; }
+.caza-q { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+.caza-icono { font-size: 1.8rem; line-height: 1; }
+.caza-tarjeta input, .reto input, .frase input { flex: 1; min-width: 8em; font-size: 1.15rem; }
+.caza-msg, .frase-msg, .reto-msg { margin: 0; min-height: 1.4em; }
+.reto-msg.mal { color: #d64545; font-weight: 700; }
+
+/* Trucos del navegador */
+.etapas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.etapas li { padding: 6px 14px; border: 2px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 700; }
+.etapas li.actual { border-color: var(--c); color: var(--ink); background: var(--soft); }
+.etapas li.hecha { border-color: var(--ok); color: var(--ok); }
+.reto { display: grid; gap: 12px; padding: 16px 20px; border: 2px solid var(--c); border-radius: 16px; }
+.reto p { margin: 0; }
+.reto .espera { color: var(--muted); }
+.texto-largo { max-height: 260px; overflow-y: auto; padding: 4px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 1rem; direction: ltr; text-align: left; }
+.texto-largo p { margin: 10px 0; }
+.diminuto { font-size: 3px; line-height: 1.2; user-select: none; -webkit-user-select: none; direction: ltr; padding: 8px; background: var(--soft); border-radius: 8px; width: max-content; }
+
+/* Frases útiles */
+.frases { display: grid; gap: 14px; }
+.frase { display: grid; gap: 8px; padding: 14px 16px; border: 3px solid var(--line); border-radius: 14px; }
+.frase.resuelta { border-color: var(--ok); }
+.frase.no { border-color: #d64545; }
+.frase-fr { font-size: 1.3rem; font-weight: 700; direction: ltr; text-align: left; user-select: text; }
+.frase-oir { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.frase-oir label { display: flex; gap: 8px; align-items: center; font-weight: 400; cursor: pointer; }
+.frase-oir input { width: 1.2em; height: 1.2em; accent-color: var(--ok); }
+.memoria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; direction: ltr; }
+.memoria .col { display: grid; gap: 10px; align-content: start; }
+.memoria button { text-align: left; font-size: 1.1rem; white-space: normal; }
+.memoria button.elegido { outline: 4px solid var(--c); outline-offset: 2px; }
+.memoria button.unida { background: var(--ok); border-color: var(--ok); color: var(--card); opacity: 1; }
+@media (max-width: 640px) { .memoria { grid-template-columns: minmax(0, 1fr); } }

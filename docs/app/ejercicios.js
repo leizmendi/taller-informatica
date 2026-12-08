@@ -72,6 +72,25 @@ export const FICHAS = [
       { id: 'prog-luanti', unidad: 'hecho', menorMejor: false, clasifica: false },
     ],
   },
+  {
+    id: 'internet', numero: '3A', icono: '🌐',
+    pagina: 'internet.html',
+    // Las tres con reloj. En las de elegir, cada fallo suma segundos (ver internet.js)
+    ejercicios: [
+      { id: 'net-busca', unidad: 's', menorMejor: true, clasifica: true },
+      { id: 'net-caza', unidad: 's', menorMejor: true, clasifica: true },
+      { id: 'net-trucos', unidad: 's', menorMejor: true, clasifica: true },
+    ],
+  },
+  {
+    id: 'traductor', numero: '3B', icono: '🗣️',
+    pagina: 'traductor.html',
+    ejercicios: [
+      { id: 'trad-detective', unidad: 's', menorMejor: true, clasifica: true },
+      // Sin reloj
+      { id: 'trad-frases', unidad: 'hecho', menorMejor: false, clasifica: false },
+    ],
+  },
 ];
 
 export const EJERCICIOS = Object.fromEntries(

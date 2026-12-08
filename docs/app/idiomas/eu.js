@@ -272,6 +272,11 @@ export default {
   'm4.tuPagina': `Hau da zure orria, nabigatzailean bezala:`,
   'm4.tuPaginaTitulo': `Zure web orria`,
   'm4.verElCodigo': `Ikusi kodea`,
+  'video.pendiente': `Grabatzeko dagoen bideoa: <code>{archivo}</code>. Begiraleak bakarrik ikusten du.`,
+  'video.guardar-html': `Bideoa: gorde hola.html izenarekin`,
+  'video.extensiones': `Bideoa: izenen amaiera ikusi`,
+  'video.quitar-txt': `Bideoa: .txt kendu`,
+  'video.abrir-con': `Bideoa: Ohar-blokarekin ireki`,
 
   // Administrazioa
   'admin.monitor': `Begiralea`,

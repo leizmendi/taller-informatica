@@ -2,9 +2,11 @@
 // lo guardan en Web, lo abren con doble clic (se abre en el navegador), ven el código
 // con "Abrir con → Bloc de notas", lo cambian y recargan con F5. Sin reloj.
 // La app comprueba el archivo y enseña su página.
+// En los pasos difíciles hay un vídeo corto "Cómo se hace" (video.js).
 // Textos: claves m4.*, prog.*, arch.* y comun.* de idiomas/*.js
 import { guardarIntento, sonar, celebrar, esc } from './comun.js';
 import { t, t1 } from './i18n.js';
+import { videoAyuda, activarVideos } from './video.js';
 import { SUBCARPETAS, nombreCarpeta, norm, puedeLeerCarpetas, avisoNavegador, contenido, leerMiCarpeta } from './archivos-comun.js';
 
 const EJ = 'arch-web';
@@ -15,6 +17,7 @@ export function montar({ perfil, records, caja, marcadorEl }) {
   const TITULO = `<h2>${t('m4.titulo')}</h2>`;
   const q = sel => caja.querySelector(sel);
   let vivo = true;
+  const videos = activarVideos(caja, perfil);
   const respondidas = new Set();
   let fallosPreguntas = 0;
 
@@ -23,7 +26,7 @@ export function montar({ perfil, records, caja, marcadorEl }) {
     { id: 'w1', texto: t('m4.p1'), bien: ['nav'], pista: t('m4.p1pista'),
       opciones: [['bloc', '📝 ' + t('prog.bloc')], ['nav', '🌐 ' + t('prog.navegadorEdge')], ['fotos', '🖼️ ' + t('prog.fotos')]] },
     { id: 'w2', texto: t('m4.p2'), opciones: VER, bien: ['pagina'], pista: t('m4.p2pista') },
-    { id: 'w3', texto: t('m4.p3'), opciones: VER, bien: ['codigo'], pista: t('m4.p3pista') },
+    { id: 'w3', texto: t('m4.p3'), opciones: VER, bien: ['codigo'], pista: t('m4.p3pista'), video: 'abrir-con' },
   ];
 
   const hecha = `<span>✅ ${t('comun.yaHecha')}</span>`;
@@ -38,6 +41,7 @@ export function montar({ perfil, records, caja, marcadorEl }) {
   const casilla = html => `<li><label><input type="checkbox"> ${html}</label></li>`;
   const cajaPregunta = p => `<div class="pregunta" data-id="${p.id}">
       <p>${p.texto}</p>
+      ${p.video ? videoAyuda(p.video) : ''}
       <div class="opciones">${p.opciones.map(([v, x]) => `<button class="ghost" data-v="${v}">${x}</button>`).join('')}</div>
       <p class="pista"></p>
     </div>`;
@@ -59,9 +63,11 @@ export function montar({ perfil, records, caja, marcadorEl }) {
       ${casilla(t('m4.guarda2'))}
       ${casilla(t('m4.guarda3'))}
     </ul>
+    ${videoAyuda('guardar-html')}
 
     <h3>3 · ${t('m4.h3')}</h3>
     <p>${t('m4.entraWeb')}</p>
+    ${videoAyuda('extensiones')}
     ${PREGUNTAS.map(cajaPregunta).join('')}
 
     <h3>4 · ${t('m4.h4')}</h3>
@@ -122,7 +128,7 @@ export function montar({ perfil, records, caja, marcadorEl }) {
     const buenos = entradas.filter(e => /^hola\.html?$/.test(nombreDe(e)));
     if (!buenos.length) {
       const txt = entradas.find(e => /^hola\.html?\.txt$/.test(nombreDe(e)));
-      if (txt) return error(t('m4.conTxt', { nombre: esc(txt.h.name) }));
+      if (txt) return error(t('m4.conTxt', { nombre: esc(txt.h.name) }) + videoAyuda('extensiones') + videoAyuda('quitar-txt'));
       const otro = entradas.find(e => nombreDe(e).startsWith('hola'));
       if (otro) return error(t('m4.otroNombre', { nombre: esc(otro.h.name) }));
       return error(t('m4.noEsta'));
@@ -166,11 +172,12 @@ export function montar({ perfil, records, caja, marcadorEl }) {
     const ok = await guardarIntento({
       ejercicio: EJ, valor: 1, errores: fallosPreguntas,
       acierto: Math.round(PREGUNTAS.length / (PREGUNTAS.length + fallosPreguntas) * 1000) / 10,
+      detalle: { videos: videos.vistos() },
     });
     if (!vivo || !q('#guardado')) return;
     q('#guardado').innerHTML = ok ? '✓ ' + t('comun.guardado') : t('comun.noGuardado');
     if (ok) { records[EJ] = 1; marcadorEl.innerHTML = hecha; }
   }
 
-  return () => { vivo = false; };
+  return () => { vivo = false; videos.quitar(); };
 }

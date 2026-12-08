@@ -270,3 +270,12 @@ pre.codigo { text-align: left; }
 .login .volver { justify-self: center; font-size: 0.95rem; color: var(--muted); }
 .login .volver::before { content: "← "; }
 [dir="rtl"] .login .volver::before { content: "→ "; }
+
+/* Vídeos "Cómo se hace" (video.js) */
+.video-ayuda { margin: 8px 0; }
+.video-ayuda summary { display: inline-block; cursor: pointer; font-weight: 700; color: var(--c); padding: 4px 12px; border: 2px solid var(--c); border-radius: 999px; list-style: none; }
+.video-ayuda summary::-webkit-details-marker { display: none; }
+.video-ayuda[open] summary { background: var(--c); color: var(--card); }
+.video-ayuda video { display: block; margin-top: 8px; width: 100%; max-width: 720px; border: 2px solid var(--line); border-radius: 12px; background: #000; }
+.video-falta { margin: 8px 0; padding: 6px 12px; border: 2px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .95rem; }
+@media print { .video-ayuda, .video-falta { display: none; } }

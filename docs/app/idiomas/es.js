@@ -272,6 +272,11 @@ export default {
   'm4.tuPagina': `Esta es tu página, igual que en el navegador:`,
   'm4.tuPaginaTitulo': `Tu página web`,
   'm4.verElCodigo': `Ver el código`,
+  'video.pendiente': `Vídeo pendiente de grabar: <code>{archivo}</code>. Solo lo ves tú, como monitor; los alumnos no ven nada.`,
+  'video.guardar-html': `Vídeo: guardar como hola.html`,
+  'video.extensiones': `Vídeo: ver el final de los nombres`,
+  'video.quitar-txt': `Vídeo: quitar el .txt`,
+  'video.abrir-con': `Vídeo: abrir con el Bloc de notas`,
 
   // Ficha 2B: instalar programas
   'inst.paraQue': `Para qué sirve`,

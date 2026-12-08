@@ -271,6 +271,11 @@ export default {
   'm4.tuPagina': `Voici ta page, comme dans le navigateur :`,
   'm4.tuPaginaTitulo': `Ta page web`,
   'm4.verElCodigo': `Voir le code`,
+  'video.pendiente': `Vidéo à enregistrer : <code>{archivo}</code>. Seul le moniteur voit ce message.`,
+  'video.guardar-html': `Vidéo : enregistrer sous hola.html`,
+  'video.extensiones': `Vidéo : voir la fin des noms`,
+  'video.quitar-txt': `Vidéo : enlever le .txt`,
+  'video.abrir-con': `Vidéo : ouvrir avec le Bloc-notes`,
 
   // Fiche 2B : installer des logiciels
   'inst.paraQue': `À quoi ça sert`,

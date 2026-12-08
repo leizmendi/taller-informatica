@@ -271,6 +271,11 @@ export default {
   'm4.tuPagina': `This is your page, just like in the browser:`,
   'm4.tuPaginaTitulo': `Your web page`,
   'm4.verElCodigo': `Show the code`,
+  'video.pendiente': `Video not recorded yet: <code>{archivo}</code>. Only instructors see this.`,
+  'video.guardar-html': `Video: save as hola.html`,
+  'video.extensiones': `Video: see the end of file names`,
+  'video.quitar-txt': `Video: remove the .txt`,
+  'video.abrir-con': `Video: open with Notepad`,
 
   // Admin
   'admin.monitor': `Instructor`,
